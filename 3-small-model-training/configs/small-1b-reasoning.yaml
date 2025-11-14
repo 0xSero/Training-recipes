@@ -1,0 +1,62 @@
+# Small 1B Model Training Configuration
+# Hardware: 1x RTX 3090 (24GB VRAM)
+# Training time: 12-18 hours
+# Purpose: Reasoning and chain-of-thought tasks
+
+# Model architecture
+model_type: "gpt2"  # or "llama" for more modern architecture
+vocab_size: 32000
+hidden_size: 2048
+num_hidden_layers: 24
+num_attention_heads: 16
+intermediate_size: 8192  # 4x hidden_size
+max_position_embeddings: 2048
+
+# Activation and regularization
+hidden_act: "gelu"
+layer_norm_eps: 1e-5
+attention_dropout: 0.1
+residual_dropout: 0.1
+
+# Tokenizer
+tokenizer_path: "./tokenizer/reasoning-32k"  # If null, uses default GPT-2 tokenizer
+
+# Dataset
+train_data: "./data/reasoning/train"
+val_data: "./data/reasoning/val"
+max_length: 2048
+
+# Training hyperparameters
+num_train_epochs: 3
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 8
+gradient_accumulation_steps: 4
+learning_rate: 3.0e-4
+lr_scheduler_type: "cosine"
+warmup_ratio: 0.05
+weight_decay: 0.1
+max_grad_norm: 1.0
+
+# Optimization
+bf16: true
+gradient_checkpointing: true
+optim: "adamw_torch_fused"
+
+# Logging
+logging_steps: 100
+eval_steps: 500
+save_steps: 1000
+save_total_limit: 3
+report_to: ["tensorboard", "wandb"]
+
+# Output
+output_dir: "./output/small-1b-reasoning"
+
+# Misc
+seed: 42
+dataloader_num_workers: 4
+
+# Notes:
+# - Adjust batch_size based on VRAM (8 works for 24GB)
+# - Reduce max_length to 1024 for faster training
+# - Increase learning_rate to 5e-4 if training is slow to converge

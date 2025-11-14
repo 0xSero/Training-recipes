@@ -1,0 +1,73 @@
+# Granite-3.0-8B LoRA Training Configuration
+# Optimized for: Single RTX 3090 (24GB VRAM)
+# Training time: 4-6 hours
+# Use case: Solidity smart contract generation
+
+# Model configuration
+model_name: "ibm-granite/granite-3.0-8b-instruct"
+use_flash_attention_2: true
+load_in_4bit: false
+load_in_8bit: false
+
+# LoRA configuration
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.1
+target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+
+# Training hyperparameters
+num_train_epochs: 3
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 4
+learning_rate: 2.0e-4
+lr_scheduler_type: "cosine"
+warmup_ratio: 0.03
+weight_decay: 0.01
+max_grad_norm: 1.0
+
+# Sequence length
+max_seq_length: 2048
+
+# Precision and optimization
+bf16: true
+fp16: false
+gradient_checkpointing: true
+optim: "paged_adamw_8bit"
+
+# Logging
+logging_steps: 10
+report_to: ["tensorboard", "wandb"]
+wandb_project: "solidity-lora"
+wandb_run_name: "granite-8b-solidity"
+
+# Saving
+save_steps: 100
+save_total_limit: 3
+save_safetensors: true
+output_dir: "./output/granite-8b-solidity"
+
+# Dataset
+dataset_path: "./examples/solidity-dataset/formatted_solidity"
+validation_split: 0.05
+
+# Evaluation
+eval_steps: 50
+evaluation_strategy: "steps"
+load_best_model_at_end: true
+metric_for_best_model: "eval_loss"
+
+# Prevent overfitting
+early_stopping_patience: 5
+
+# Misc
+seed: 42
+dataloader_num_workers: 4
+packing: false

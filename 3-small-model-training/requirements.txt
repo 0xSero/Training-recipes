@@ -1,0 +1,28 @@
+# Core dependencies
+torch>=2.1.0
+transformers>=4.36.0
+accelerate>=0.25.0
+datasets>=2.16.0
+
+# Tokenizer training
+tokenizers>=0.15.0
+
+# Training optimization
+flash-attn>=2.4.0
+
+# Data processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Monitoring
+wandb>=0.16.0
+tensorboard>=2.15.0
+
+# Utilities
+tqdm>=4.66.0
+pyyaml>=6.0
+safetensors>=0.4.0
+
+# Code-specific (optional)
+tree-sitter>=0.20.0  # For code parsing
+black>=23.0.0  # Code formatting

@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Training outputs
+output/
+checkpoints/
+logs/
+runs/
+wandb/
+
+# Data
+data/
+*.jsonl
+*.json
+*.csv
+*.parquet
+*.arrow
+
+# Models
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+
+# Tokenizers
+tokenizer/
+
+# Examples
+examples/*/formatted_*
+examples/*/test_set.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

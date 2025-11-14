@@ -1,0 +1,78 @@
+# Qwen2.5-72B Abliteration Configuration
+# Hardware: 4-5x RTX 3090 (96-120GB VRAM)
+# Training time: 8-10 hours
+# Purpose: Remove excessive refusals while maintaining capabilities
+
+# Model configuration
+model_name: "Qwen/Qwen2.5-72B-Instruct"
+use_fp8: true  # Use FP8 quantization to fit on 4-5 GPUs
+use_flash_attention_2: true
+
+# LoRA configuration for abliteration
+# Higher rank than typical LoRA for more capacity
+lora_r: 128
+lora_alpha: 256
+lora_dropout: 0.05
+target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+
+# Training hyperparameters
+num_train_epochs: 2
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 32
+learning_rate: 5.0e-4  # Higher than typical LoRA
+lr_scheduler_type: "constant_with_warmup"
+warmup_steps: 100
+weight_decay: 0.01
+max_grad_norm: 1.0
+
+# Sequence length
+max_seq_length: 2048
+
+# Precision and optimization
+bf16: true
+gradient_checkpointing: true
+optim: "paged_adamw_8bit"
+
+# Abliteration-specific
+refusal_penalty: 2.0  # How much to penalize refusal patterns
+use_contrastive_loss: true
+
+# Logging
+logging_steps: 10
+report_to: ["tensorboard", "wandb"]
+wandb_project: "abliteration"
+wandb_run_name: "qwen2.5-72b-abliterated"
+
+# Saving
+save_steps: 100
+save_total_limit: 3
+save_safetensors: true
+output_dir: "./output/qwen2.5-72b-abliterated"
+
+# Dataset
+dataset_path: "./examples/refusal-dataset/qwen_refusals.jsonl"
+validation_split: 0.1
+
+# Evaluation
+eval_steps: 50
+evaluation_strategy: "steps"
+load_best_model_at_end: true
+metric_for_best_model: "eval_loss"
+
+# Misc
+seed: 42
+dataloader_num_workers: 4
+
+# Hardware optimization notes:
+# - FP8 quantization reduces memory by ~50%
+# - Gradient checkpointing trades compute for memory
+# - Adjust num_processes in accelerate config to use 4-5 GPUs
+# - If OOM: reduce batch_size to 1, increase grad_accumulation to 64
